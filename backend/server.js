@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import 'dotenv/config';
-import bookingRoutes from './routes/bookingRoutes.js';
+import bookingRoutes from './Routes/bookingRoutes.js';
 import userRoutes from './Routes/userRoutes.js';
 import adminRoutes from './Routes/adminRoutes.js';
 import paymentRoutes from './Routes/paymentRoutes.js';
