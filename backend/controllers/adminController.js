@@ -174,9 +174,9 @@ export const startPowerCut = async (req, res) => {
     // Create a power cut record
     const powerCut = await PowerCut.create({ message });
 
-    // Find all users with pending or processing bookings
+    // Find all users with pending, processing, or confirmed bookings
     const affectedBookings = await Booking.find({
-      status: { $in: ["pending", "processing"] },
+      status: { $in: ["pending", "processing", "confirmed"] },
     }).populate("user", "phone email");
 
     // Notify each user

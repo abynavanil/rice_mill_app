@@ -30,10 +30,17 @@ export default function AdminLogin() {
         navigate("/admin/dashboard"); // Redirect to the admin dashboard on success
       } else {
         // Handle cases where login might succeed but the user is not an admin.
+        localStorage.removeItem("token");
+        localStorage.removeItem("isAdmin");
         setError("Login failed: Not a valid admin account.");
       }
     } catch (err) {
-      setError(err.response?.data?.message || "Invalid credentials or server error.");
+      // Clear any stored tokens on failed login
+      localStorage.removeItem("token");
+      localStorage.removeItem("isAdmin");
+      const errorMessage = err.response?.data?.message || "Invalid admin credentials";
+      setError(errorMessage);
+      console.error("Admin login error:", errorMessage);
     } finally {
       setIsLoading(false);
     }
